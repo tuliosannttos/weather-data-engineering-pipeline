@@ -1,0 +1,9 @@
+requests
+pandas
+python-dotenv
+kafka-python
+pyspark
+apache-airflow
+psycopg2-binary
+requests==2.32.3
+pytest==8.4.1

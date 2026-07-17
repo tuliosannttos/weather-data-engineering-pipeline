@@ -1,0 +1,270 @@
+📑 01 - Project Planning
+Weather Streaming Data Platform
+Versão
+
+1.0
+
+1. Introdução
+Contexto
+
+A disponibilidade de dados em tempo real tornou-se um fator estratégico para empresas que dependem de informações atualizadas para tomada de decisão.
+
+Entre essas informações, os dados meteorológicos possuem grande importância para setores como:
+
+Logística
+Agricultura
+Energia
+Transporte
+Turismo
+Construção Civil
+Seguros
+
+Esses segmentos utilizam informações climáticas para reduzir riscos operacionais, otimizar processos e apoiar decisões estratégicas.
+
+Neste contexto, este projeto tem como objetivo desenvolver um pipeline moderno de Engenharia de Dados capaz de coletar, processar, armazenar e disponibilizar dados meteorológicos em tempo real utilizando tecnologias amplamente adotadas pelo mercado.
+
+2. Problema de Negócio
+
+Empresas que utilizam informações meteorológicas normalmente precisam consumir dados provenientes de APIs externas.
+
+Esses dados chegam continuamente e precisam ser processados em tempo real para que possam gerar valor para o negócio.
+
+Entretanto, consumir diretamente uma API para cada consulta não é uma solução eficiente devido a fatores como:
+
+Latência
+Limites de requisição
+Disponibilidade da API
+Custos operacionais
+Escalabilidade
+
+Dessa forma, torna-se necessário construir um pipeline capaz de realizar a ingestão contínua dos dados, armazená-los e disponibilizá-los para análises futuras.
+
+3. Objetivo Geral
+
+Desenvolver um pipeline completo de Engenharia de Dados capaz de consumir dados meteorológicos em tempo real, processá-los utilizando arquitetura de streaming e disponibilizá-los para análises através de um banco de dados relacional e dashboards.
+
+4. Objetivos Específicos
+
+O projeto deverá ser capaz de:
+
+Consumir dados da API Open-Meteo.
+Realizar ingestão contínua dos dados.
+Publicar os eventos em um broker Kafka.
+Processar os eventos utilizando Spark Structured Streaming.
+Armazenar os dados em um Data Lake no formato Parquet.
+Implementar arquitetura em camadas (Raw, Bronze, Silver e Gold).
+Persistir dados tratados no PostgreSQL.
+Orquestrar processos utilizando Apache Airflow.
+Disponibilizar dashboards no Power BI.
+5. Escopo
+Dentro do escopo
+Consumo de API REST.
+Streaming de dados.
+Processamento distribuído.
+Data Lake.
+PostgreSQL.
+Docker.
+Airflow.
+Power BI.
+GitHub.
+Fora do escopo
+
+Nesta primeira versão do projeto não serão implementados:
+
+Machine Learning
+Deploy em Cloud
+Kubernetes
+CI/CD
+Monitoramento com Prometheus
+Grafana
+
+Esses itens poderão ser adicionados em futuras versões.
+
+6. Fonte dos Dados
+
+API escolhida:
+
+Open-Meteo
+
+Motivos da escolha:
+
+Gratuita.
+Excelente documentação.
+Dados em tempo real.
+Não exige autenticação.
+Fácil integração com Python.
+7. Dados Coletados
+
+Inicialmente serão coletados os seguintes atributos:
+
+Campo	Tipo
+Cidade	String
+Latitude	Float
+Longitude	Float
+Temperatura	Float
+Umidade	Float
+Pressão Atmosférica	Float
+Velocidade do vento	Float
+Direção do vento	Float
+Cobertura de nuvens	Float
+Chuva	Float
+Timestamp da coleta	Timestamp
+8. Cidades Monitoradas
+
+Na primeira versão serão monitoradas cinco capitais brasileiras.
+
+Belo Horizonte
+São Paulo
+Rio de Janeiro
+Curitiba
+Brasília
+
+A arquitetura permitirá expansão para centenas de cidades.
+
+9. Frequência da Coleta
+
+Os dados serão coletados a cada:
+
+60 segundos
+
+Essa frequência permite simular um pipeline de streaming em tempo real sem exceder limites da API.
+
+10. Arquitetura Geral
+                Open-Meteo API
+                       │
+                       ▼
+               Python Producer
+                       │
+                       ▼
+                  Apache Kafka
+                       │
+                       ▼
+         Spark Structured Streaming
+             │                  │
+             ▼                  ▼
+       Data Lake          PostgreSQL
+        (Parquet)
+             │
+             ▼
+      Apache Airflow
+             │
+             ▼
+          Camada Gold
+             │
+             ▼
+          Power BI
+11. Fluxo dos Dados
+API
+ ↓
+Python
+ ↓
+Kafka
+ ↓
+Spark Streaming
+ ↓
+Raw
+ ↓
+Bronze
+ ↓
+Silver
+ ↓
+Gold
+ ↓
+PostgreSQL
+ ↓
+Power BI
+12. Tecnologias Utilizadas
+Tecnologia	Finalidade
+Python	Ingestão
+Docker	Containers
+Docker Compose	Orquestração dos containers
+Apache Kafka	Streaming
+Apache Spark	Processamento
+PostgreSQL	Banco de dados
+Apache Airflow	Orquestração
+Power BI	Dashboard
+Git	Versionamento
+GitHub	Portfólio
+13. Estrutura Inicial do Projeto
+weather-streaming-project/
+
+│
+
+├── docs/
+
+├── producer/
+
+├── kafka/
+
+├── spark/
+
+├── airflow/
+
+├── postgres/
+
+├── dashboard/
+
+├── data_lake/
+
+│      ├── raw/
+
+│      ├── bronze/
+
+│      ├── silver/
+
+│      └── gold/
+
+├── tests/
+
+├── docker/
+
+├── requirements.txt
+
+├── docker-compose.yml
+
+└── README.md
+14. Arquitetura de Dados
+
+O projeto utilizará a arquitetura Medallion composta pelas camadas:
+
+Raw
+
+Armazena os dados exatamente como recebidos pela API.
+
+Bronze
+
+Primeira padronização dos dados.
+
+Silver
+
+Dados limpos, tratados e enriquecidos.
+
+Gold
+
+Dados agregados e preparados para consumo analítico.
+
+15. Benefícios Esperados
+
+Ao final do projeto espera-se obter:
+
+Pipeline completo de Engenharia de Dados.
+Arquitetura moderna baseada em Streaming.
+Organização em Data Lake.
+Banco relacional para consultas.
+Dashboard analítico.
+Projeto totalmente documentado.
+Portfólio profissional para GitHub.
+16. Roadmap
+Etapa	Status
+Planejamento	✅
+Ambiente	⏳
+API	⏳
+Kafka	⏳
+Spark	⏳
+Data Lake	⏳
+Bronze	⏳
+Silver	⏳
+Gold	⏳
+PostgreSQL	⏳
+Airflow	⏳
+Dashboard	⏳

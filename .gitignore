@@ -1,0 +1,56 @@
+# Ambiente Virtual
+venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# VS Code
+.vscode/
+
+# Logs
+logs/
+
+# Spark
+spark-warehouse/
+
+# Data Lake
+data_lake/
+
+# Airflow
+airflow/logs/
+airflow/plugins/__pycache__/
+
+# PostgreSQL
+*.db
+
+# Sistema Operacional
+.DS_Store
+Thumbs.db
+
+# Arquivos temporários
+*.tmp
+
+# Ambiente Virtual
+venv/
+.venv/
+
+# Cache Python
+__pycache__/
+*.pyc
+
+# Pytest
+.pytest_cache/
+
+# VS Code
+.vscode/
+
+# Sistema Operacional
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Variáveis de ambiente
+.env
