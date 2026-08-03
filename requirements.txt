@@ -1,7 +1,7 @@
 requests
 pandas
 python-dotenv
-kafka-python
+kafka-python==2.2.15
 pyspark
 apache-airflow
 psycopg2-binary
